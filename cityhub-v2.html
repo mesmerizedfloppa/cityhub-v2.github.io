@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>City Hub — Коворкинг & Кафе · Алматы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── PALETTE ─── */
+    :root {
+      --cream:    #F5F1EB;
+      --cream2:   #EDE8E0;
+      --dark:     #1E1F22;
+      --ink:      #2E2F33;
+      --accent:   #D4691A;
+      --accent2:  #F0A030;
+      --teal:     #2D6B6B;
+      --muted:    #8A8680;
+      --rule:     rgba(30,31,34,0.12);
+      --fh: 'Playfair Display', Georgia, serif;
+      --fb: 'IBM Plex Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--fb);
+      background: var(--cream);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 56px;
+      height: 64px;
+      background: rgba(245,241,235,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-logo {
+      font-family: var(--fh);
+      font-size: 1.4rem; font-weight: 700; font-style: italic;
+      color: var(--ink); text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 400;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-family: var(--fb);
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--cream); background: var(--ink);
+      padding: 10px 24px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px 56px 80px 56px;
+      border-right: 1px solid var(--rule);
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 28px;
+    }
+    .hero-h1 {
+      font-family: var(--fh);
+      font-size: clamp(3.2rem, 5.5vw, 5.8rem);
+      font-weight: 900; line-height: 1.0;
+      letter-spacing: -0.02em; color: var(--dark);
+      margin-bottom: 32px;
+    }
+    .hero-h1 em {
+      font-style: italic; font-weight: 400;
+      color: var(--accent);
+    }
+    .hero-rule {
+      width: 48px; height: 1px;
+      background: var(--accent); margin-bottom: 28px;
+    }
+    .hero-sub {
+      font-size: 1rem; font-weight: 300;
+      line-height: 1.75; color: var(--muted);
+      max-width: 380px; margin-bottom: 48px;
+    }
+    .hero-actions { display: flex; gap: 12px; align-items: center; }
+    .btn-primary {
+      font-family: var(--fb);
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cream); background: var(--dark);
+      padding: 15px 32px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-ghost {
+      font-size: 0.85rem; font-weight: 400;
+      color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid var(--rule); padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+    .hero-right {
+      position: relative;
+      background: var(--dark);
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      opacity: 0.85;
+      filter: saturate(0.85);
+    }
+    .hero-img-placeholder {
+      width: 100%; height: 100%;
+      background:
+        linear-gradient(160deg, #3B3E45 0%, #2C2E33 40%, #1a1c20 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-caption {
+      position: absolute; bottom: 32px; left: 32px; right: 32px;
+      font-size: 0.75rem; font-weight: 400;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* hero bottom strip */
+    .hero-strip {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: repeat(3,1fr);
+      border-top: 1px solid var(--rule);
+    }
+    .strip-item {
+      padding: 28px 56px;
+      border-right: 1px solid var(--rule);
+      display: flex; align-items: baseline; gap: 14px;
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-num {
+      font-family: var(--fh);
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--accent); line-height: 1;
+    }
+    .strip-label {
+      font-size: 0.78rem; font-weight: 400;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); line-height: 1.4;
+    }
+
+    /* ─── SECTION HELPERS ─── */
+    .section-no {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--fh);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 700; line-height: 1.1;
+      letter-spacing: -0.02em; color: var(--dark);
+    }
+    .section-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+
+    /* ─── FEATURES ─── */
+    #features {
+      padding: 120px 56px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 80px;
+      border-top: 1px solid var(--rule);
+    }
+    .features-left { padding-top: 8px; }
+    .features-left .section-title { margin-bottom: 24px; }
+    .features-left p {
+      font-size: 0.95rem; font-weight: 300;
+      line-height: 1.75; color: var(--muted);
+    }
+    .features-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .feat {
+      background: var(--cream);
+      padding: 40px 36px;
+      transition: background 0.2s;
+    }
+    .feat:hover { background: var(--cream2); }
+    .feat-icon {
+      width: 32px; height: 32px;
+      color: var(--accent); margin-bottom: 20px;
+    }
+    .feat-title {
+      font-family: var(--fh);
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 10px;
+    }
+    .feat-desc {
+      font-size: 0.88rem; font-weight: 300;
+      line-height: 1.65; color: var(--muted);
+    }
+
+    /* ─── PRICING ─── */
+    #pricing {
+      background: var(--dark);
+      padding: 120px 56px;
+      border-top: 1px solid var(--rule);
+    }
+    #pricing .section-no { color: rgba(255,255,255,0.25); }
+    #pricing .section-title { color: #fff; margin-bottom: 64px; }
+    #pricing .section-title em { color: var(--accent2); }
+    .pricing-row {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1px; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 24px;
+    }
+    .price-col {
+      background: #1E1F22;
+      padding: 48px 40px;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .price-col:hover { background: #25272B; }
+    .price-col.hot {
+      background: var(--accent);
+    }
+    .price-col.hot:hover { background: #c06018; }
+    .price-tag {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 32px;
+    }
+    .price-col.hot .price-tag { color: rgba(255,255,255,0.7); }
+    .price-fig {
+      font-family: var(--fh);
+      font-size: 3.6rem; font-weight: 700;
+      line-height: 1; color: #fff; margin-bottom: 4px;
+    }
+    .price-fig sup {
+      font-size: 1.4rem; vertical-align: super; font-weight: 400;
+    }
+    .price-per {
+      font-size: 0.8rem; color: rgba(255,255,255,0.35);
+      margin-bottom: 32px;
+    }
+    .price-col.hot .price-per { color: rgba(255,255,255,0.65); }
+    .price-list { list-style: none; margin-bottom: 40px; }
+    .price-list li {
+      font-size: 0.88rem; font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex; gap: 10px; align-items: center;
+    }
+    .price-col.hot .price-list li {
+      color: rgba(255,255,255,0.85);
+      border-bottom-color: rgba(255,255,255,0.15);
+    }
+    .price-list li::before {
+      content: ''; width: 4px; height: 4px;
+      border-radius: 50%; flex-shrink: 0;
+      background: var(--accent2);
+    }
+    .price-col.hot .price-list li::before { background: rgba(255,255,255,0.7); }
+    .price-btn {
+      display: block; text-align: center;
+      font-family: var(--fb);
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 13px; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.6);
+      transition: all 0.2s;
+    }
+    .price-btn:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+    .price-col.hot .price-btn {
+      border-color: rgba(255,255,255,0.4);
+      color: #fff;
+    }
+    .price-col.hot .price-btn:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    /* meeting rooms */
+    .meets {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .meet {
+      background: #1E1F22;
+      padding: 36px 40px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 24px;
+      transition: background 0.2s;
+    }
+    .meet:hover { background: #25272B; }
+    .meet h4 {
+      font-family: var(--fh);
+      font-size: 1.2rem; font-weight: 700;
+      color: #fff; margin-bottom: 8px;
+    }
+    .meet p {
+      font-size: 0.84rem; color: rgba(255,255,255,0.35);
+      line-height: 1.5;
+    }
+    .meet-price { text-align: right; flex-shrink: 0; }
+    .meet-price .fig {
+      font-family: var(--fh);
+      font-size: 2rem; font-weight: 700;
+      color: var(--accent2); line-height: 1;
+    }
+    .meet-price .unit { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      padding: 120px 56px;
+      border-top: 1px solid var(--rule);
+    }
+    .gallery-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 48px;
+    }
+    .gallery-header a {
+      font-size: 0.82rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px; transition: color 0.2s;
+    }
+    .gallery-header a:hover { color: var(--accent); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 220px;
+      gap: 8px;
+    }
+    .g-item {
+      overflow: hidden;
+      background: var(--dark);
+      position: relative;
+    }
+    .g-item:first-child { grid-row: span 2; }
+    .g-item img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      filter: saturate(0.85) brightness(0.97);
+    }
+    .g-item:hover img {
+      transform: scale(1.05);
+      filter: saturate(1.1) brightness(1.02);
+    }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      padding: 120px 56px;
+      background: var(--cream2);
+      border-top: 1px solid var(--rule);
+    }
+    .reviews-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; margin-bottom: 64px;
+      align-items: end;
+    }
+    .reviews-meta {
+      display: flex; align-items: center; gap: 20px;
+    }
+    .reviews-score {
+      font-family: var(--fh);
+      font-size: 5rem; font-weight: 900;
+      color: var(--dark); line-height: 1;
+    }
+    .reviews-stars { color: var(--accent); font-size: 1.1rem; margin-bottom: 4px; }
+    .reviews-count { font-size: 0.82rem; color: var(--muted); }
+    .reviews-sub {
+      font-size: 0.95rem; font-weight: 300;
+      line-height: 1.75; color: var(--muted);
+    }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px; background: var(--rule);
+    }
+    .review {
+      background: var(--cream);
+      padding: 36px 32px;
+    }
+    .review-q {
+      font-family: var(--fh); font-style: italic;
+      font-size: 3rem; font-weight: 700;
+      color: var(--accent); line-height: 1;
+      margin-bottom: 16px; opacity: 0.5;
+    }
+    .review-text {
+      font-size: 0.9rem; font-weight: 300;
+      line-height: 1.75; color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-av {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--accent); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 500; color: #fff;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 0.88rem; font-weight: 500; color: var(--dark); }
+    .review-src { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* ─── CONTACTS ─── */
+    #contacts {
+      padding: 120px 56px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 80px; align-items: start;
+    }
+    .contacts-left {}
+    .contacts-left .section-title { margin-bottom: 48px; }
+    .contacts-detail {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .cd-label {
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .cd-val {
+      font-size: 0.92rem; font-weight: 300;
+      line-height: 1.7; color: var(--ink);
+    }
+    .contact-btns { display: flex; flex-direction: column; gap: 10px; }
+    .c-btn {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 22px;
+      border: 1px solid var(--rule); text-decoration: none;
+      color: var(--ink); font-size: 0.9rem; font-weight: 400;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .c-btn:hover { border-color: var(--accent); background: rgba(212,105,26,0.04); }
+    .c-btn svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+    .c-btn-label { flex: 1; }
+    .c-btn-label small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .map-col {}
+    .map-wrap {
+      height: 440px; overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+    .map-tag {
+      margin-top: 16px;
+      font-size: 0.78rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      padding: 36px 56px;
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 20px;
+      border-top: 3px solid var(--accent);
+    }
+    .footer-logo {
+      font-family: var(--fh);
+      font-size: 1.3rem; font-weight: 700; font-style: italic;
+      color: #fff; text-decoration: none;
+    }
+    .footer-nav { display: flex; gap: 28px; list-style: none; }
+    .footer-nav a {
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: rgba(255,255,255,0.7); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+
+    /* ─── REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.on { opacity: 1; transform: none; }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 960px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { height: 300px; }
+      .hero-left { padding: 48px 20px 40px; }
+      .hero-strip { grid-template-columns: 1fr 1fr; }
+      .strip-item { padding: 20px 20px; }
+      #features { grid-template-columns: 1fr; padding: 64px 20px; gap: 40px; }
+      #pricing { padding: 64px 20px; }
+      .pricing-row { grid-template-columns: 1fr; }
+      .meets { grid-template-columns: 1fr; }
+      #gallery { padding: 64px 20px; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .g-item:first-child { grid-row: span 1; }
+      #reviews { padding: 64px 20px; }
+      .reviews-header { grid-template-columns: 1fr; gap: 32px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      #contacts { grid-template-columns: 1fr; padding: 64px 20px; }
+      .contacts-detail { grid-template-columns: 1fr; gap: 24px; }
+      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+      .footer-nav { flex-wrap: wrap; gap: 14px; }
+    }
+    @media (max-width: 540px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-strip { grid-template-columns: 1fr; }
+      .strip-item { border-right: none; border-bottom: 1px solid var(--rule); }
+      .gallery-grid { grid-template-columns: 1fr; height: auto; }
+      .g-item { height: 240px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">City Hub</a>
+  <ul class="nav-links">
+    <li><a href="#features">О пространстве</a></li>
+    <li><a href="#pricing">Тарифы</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/77XXXXXXXXX" target="_blank">Забронировать</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left reveal">
+    <div class="hero-eyebrow">Алматы · Центр города</div>
+    <h1 class="hero-h1">Место,<br>где рождаются<br><em>идеи</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">
+      Коворкинг и кафе в историческом здании. Высокие потолки, живые растения, янтарный свет — и сильный Wi-Fi.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#pricing">Выбрать тариф</a>
+      <a class="btn-ghost" href="#gallery">Смотреть пространство →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img"
+      src="pic1.jpg"
+      alt="Интерьер City Hub"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+    <div class="hero-img-placeholder" style="display:none;"></div>
+    <div class="hero-caption">City Hub · coworking &amp; café · Алматы</div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="strip-item">
+      <span class="strip-num">50+</span>
+      <span class="strip-label">Рабочих<br>мест</span>
+    </div>
+    <div class="strip-item">
+      <span class="strip-num">500</span>
+      <span class="strip-label">Мбит/с<br>Wi-Fi</span>
+    </div>
+    <div class="strip-item">
+      <span class="strip-num">4.9</span>
+      <span class="strip-label">Рейтинг<br>2ГИС</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-left reveal">
+    <div class="section-no">01 / О пространстве</div>
+    <h2 class="section-title">Всё,<br>что нужно<br>для <em>работы</em></h2>
+    <p style="margin-top:24px;">Коворкинг в историческом здании в центре Алматы. Приходишь — и сразу работаешь. Никаких организационных вопросов.</p>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      <div class="feat-title">Wi-Fi 500 Мбит/с</div>
+      <p class="feat-desc">Оптоволокно с резервным каналом.</p>
+    </div>
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+      </svg>
+      <div class="feat-title">Кафе внутри</div>
+      <p class="feat-desc">Кофемашина, снеки и напитки — не нужно выходить за кофе в разгар рабочего дня.</p>
+    </div>
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
+      </svg>
+      <div class="feat-title">Переговорные</div>
+      <p class="feat-desc">Закрытые комнаты с TV и досками. Бронирование по часам — онлайн или по телефону.</p>
+    </div>
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+      </svg>
+      <div class="feat-title">Центр города</div>
+      <p class="feat-desc">5 минут от метро. Парковка во дворе. Историческое здание с арочными окнами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-no" style="color:rgba(255,255,255,0.25);">02 / Тарифы</div>
+  <h2 class="section-title reveal">Прозрачные цены, <em>без скрытого</em></h2>
+  <div class="pricing-row reveal">
+    <div class="price-col">
+      <div class="price-tag">Разовый день</div>
+      <div class="price-fig"><sup>₸</sup>2 500</div>
+      <div class="price-per">за один день</div>
+      <ul class="price-list">
+        <li>Рабочее место open space</li>
+        <li>Wi-Fi 500 Мбит/с</li>
+        <li>1 кофе в подарок</li>
+        <li>Шкафчик для вещей</li>
+      </ul>
+      <a class="price-btn" href="https://wa.me/77XXXXXXXXX" target="_blank">Забронировать</a>
+    </div>
+    <div class="price-col hot">
+      <div class="price-tag">★ Популярное</div>
+      <div class="price-fig"><sup>₸</sup>35 000</div>
+      <div class="price-per">в месяц · 22 рабочих дня</div>
+      <ul class="price-list">
+        <li>Фиксированное место</li>
+        <li>Wi-Fi + печать</li>
+        <li>2 ч переговорной / мес</li>
+        <li>Кофе безлимит</li>
+        <li>Хранение вещей</li>
+      </ul>
+      <a class="price-btn" href="https://wa.me/77XXXXXXXXX" target="_blank">Забронировать</a>
+    </div>
+    <div class="price-col">
+      <div class="price-tag">10 дней</div>
+      <div class="price-fig"><sup>₸</sup>20 000</div>
+      <div class="price-per">10 дней · срок 3 месяца</div>
+      <ul class="price-list">
+        <li>Гибкое расписание</li>
+        <li>Wi-Fi 500 Мбит/с</li>
+        <li>Кофе со скидкой</li>
+        <li>Можно разбить на части</li>
+      </ul>
+      <a class="price-btn" href="https://wa.me/77XXXXXXXXX" target="_blank">Забронировать</a>
+    </div>
+  </div>
+  <div class="meets reveal">
+    <div class="meet">
+      <div>
+        <h4>Малая переговорная</h4>
+        <p>До 6 человек · TV 55" · маркерная доска · звукоизоляция</p>
+      </div>
+      <div class="meet-price">
+        <div class="fig">₸ 3 000</div>
+        <div class="unit">/ час</div>
+      </div>
+    </div>
+    <div class="meet">
+      <div>
+        <h4>Большой зал</h4>
+        <p>До 20 человек · проектор · микрофон · воркшопы</p>
+      </div>
+      <div class="meet-price">
+        <div class="fig">₸ 6 000</div>
+        <div class="unit">/ час</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="section-no">03 / Пространство</div>
+      <h2 class="section-title">Смотри,<br>что тебя <em>ждёт</em></h2>
+    </div>
+    <a href="#contacts">Записаться на тур →</a>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="g-item">
+      <img src="pic1.jpg" alt="Лаунж-зона" loading="lazy" onerror="this.parentElement.style.background='#3B3E45'"/>
+    </div>
+    <div class="g-item">
+      <img src="pic1.jpg" alt="Общий вид" loading="lazy" onerror="this.parentElement.style.background='#4A4D52'"/>
+    </div>
+    <div class="g-item">
+      <img src="pic1.jpg" alt="Алматы" loading="lazy" onerror="this.parentElement.style.background='#A89880'"/>
+    </div>
+    <div class="g-item">
+      <img src="pic1.jpg" alt="Рабочие места" loading="lazy" onerror="this.parentElement.style.background='#3B3E45'"/>
+    </div>
+    <div class="g-item">
+      <img src="pic1.jpg" alt="Вход" loading="lazy" onerror="this.parentElement.style.background='#1a1c20'"/>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div>
+      <div class="section-no">04 / Отзывы</div>
+      <h2 class="section-title">Что говорят<br><em>резиденты</em></h2>
+    </div>
+    <div>
+      <div class="reviews-meta">
+        <div class="reviews-score">4.9</div>
+        <div>
+          <div class="reviews-stars">★★★★★</div>
+          <div class="reviews-count">на основе отзывов 2ГИС</div>
+        </div>
+      </div>
+      <p class="reviews-sub" style="margin-top:20px;">Реальные слова людей, которые приходят сюда работать каждый день.</p>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review">
+      <div class="review-q">"</div>
+      <p class="review-text">Лучший коворкинг в центре. Атмосфера как в европейском кафе — растения, тёплый свет, приятные люди. Работаю здесь уже 4 месяца и не хочу уходить.</p>
+      <div class="review-author">
+        <div class="review-av">А</div>
+        <div>
+          <div class="review-name">Айгерим С.</div>
+          <div class="review-src">2ГИС · 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="review">
+      <div class="review-q">"</div>
+      <p class="review-text">Интернет реально быстрый — 450 Мбит/с показывал спидтест. Кофемашина хорошая, переговорка удобная. Бронировал через WhatsApp — ответили за 2 минуты.</p>
+      <div class="review-author">
+        <div class="review-av">Д</div>
+        <div>
+          <div class="review-name">Данияр К.</div>
+          <div class="review-src">Google Maps · 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="review">
+      <div class="review-q">"</div>
+      <p class="review-text">Здание историческое, высокие потолки, арочные окна. Очень вдохновляющая обстановка. Проводила здесь воркшоп на 15 человек — всё прошло идеально.</p>
+      <div class="review-author">
+        <div class="review-av">М</div>
+        <div>
+          <div class="review-name">Мадина Т.</div>
+          <div class="review-src">2ГИС · 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="contacts-left reveal">
+    <div class="section-no">05 / Контакты</div>
+    <h2 class="section-title">Приходи —<br>мы <em>здесь</em></h2>
+    <div class="contacts-detail">
+      <div>
+        <div class="cd-label">Адрес</div>
+        <div class="cd-val">г. Алматы<br>ул. Толе би 55, 1 этаж<br>Историческое здание</div>
+      </div>
+      <div>
+        <div class="cd-label">Часы работы</div>
+        <div class="cd-val">Пн – Пт: Круглосуточно<br>Сб – Вс: Круглосуточно</div>
+      </div>
+    </div>
+    <div class="contact-btns">
+      <a class="c-btn" href="https://wa.me/77XXXXXXXXX" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.108.549 4.084 1.512 5.799L.057 23.5a.5.5 0 0 0 .619.627l5.819-1.527A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.645-.513-5.148-1.403l-.369-.218-3.826 1.003.974-3.714-.239-.384A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        <div class="c-btn-label">WhatsApp<small>Написать нам</small></div>↗
+      </a>
+      <a class="c-btn" href="https://t.me/cityhubalmaty" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <div class="c-btn-label">Telegram<small>@cityhubalmaty</small></div>↗
+      </a>
+      <a class="c-btn" href="tel:+77XXXXXXXXX">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div class="c-btn-label">+7 (7XX) XXX-XX-XX<small>Позвонить</small></div>↗
+      </a>
+    </div>
+  </div>
+  <div class="map-col reveal">
+    <div class="map-wrap">
+      <iframe
+        src="https://2gis.kz/almaty/firm/70000001051843931?m=76.94608%2C43.255253%2F16"
+        title="City Hub на карте"
+        allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+    <div class="map-tag">Алматы · 5 мин от метро</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#hero">City Hub</a>
+  <ul class="footer-nav">
+    <li><a href="#features">Пространство</a></li>
+    <li><a href="#pricing">Тарифы</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <div class="footer-copy">© 2024 City Hub · Алматы</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(e => {
+    e.forEach(el => { if (el.isIntersecting) { el.target.classList.add('on'); io.unobserve(el.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
